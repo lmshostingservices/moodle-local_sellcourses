@@ -1,0 +1,122 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/product
+
+    A product with its bookable sessions.
+
+    Example context (json):
+    {"name": "Provide First Aid", "code": "HLTAID011", "price": "$165.00", "summary": "", "nav": {"items": []}, "backurl": "#", "sessions": [{"dates": "Mon 1 Dec", "venue": "Perth CBD", "available": 2, "capacity": 20, "pct": 90, "state": {"label": "Few left", "variant": "warning"}, "canbuy": true, "price": "$165.00", "offerid": 3, "actionurl": "#", "sesskey": "x", "meterclass": "few", "listprice": "$180.00", "pricereason": {"label": "Last-minute deal", "variant": "warning"}, "canwait": false, "onwaitlist": false, "offered": false, "highlight": false, "waitlisturl": "#", "waitid": 0, "sessionid": 1, "productid": 1}], "hassessions": true, "prereq": {"name": "First aid theory", "url": "#", "done": false}, "anydeal": true, "privateurl": "#"}
+}}
+<div class="local-sellcourses">
+    <a class="lx-eyebrow d-inline-block text-decoration-none mb-2" href="{{backurl}}"><i class="fa fa-arrow-left me-1" aria-hidden="true"></i>{{#str}}backtocatalogue, local_sellcourses{{/str}}</a>
+    <div class="lx-hero">
+        <div>
+            {{#code}}<div class="lx-eyebrow">{{code}}</div>{{/code}}
+            <h2 class="lx-title">{{name}}</h2>
+            <div class="lx-product__meta mt-2">
+                <span><i class="fa fa-chalkboard-user me-1" aria-hidden="true"></i>{{delivery}}</span>
+                {{#duration}}<span><i class="fa fa-clock me-1" aria-hidden="true"></i>{{duration}}</span>{{/duration}}
+            </div>
+        </div>
+        <div class="lx-price">{{price}} <small>{{#str}}perperson, local_sellcourses{{/str}}</small></div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+    {{#prereq}}
+    <div class="alert {{#done}}alert-success{{/done}}{{^done}}alert-info{{/done}} lx-alert mb-4">
+        <i class="fa {{#done}}fa-circle-check{{/done}}{{^done}}fa-circle-info{{/done}} me-2" aria-hidden="true"></i>
+        {{#done}}{{#str}}prereq_done, local_sellcourses, {{name}}{{/str}}{{/done}}
+        {{^done}}{{#str}}prereq_needed, local_sellcourses{{/str}} <a href="{{url}}">{{name}}</a>{{/done}}
+    </div>
+    {{/prereq}}
+    {{#summary}}<div class="lx-card mb-4">{{{summary}}}</div>{{/summary}}
+    <h3 class="lx-section-title">{{#str}}choosedate, local_sellcourses{{/str}}</h3>
+    {{#hassessions}}
+    <div class="lx-card lx-card--flush">
+        {{#sessions}}
+        <div class="lx-session{{#highlight}} lx-session--highlight{{/highlight}}" id="session-{{sessionid}}">
+            <div>
+                <div class="lx-session__date">{{dates}}</div>
+                <div class="lx-session__venue"><i class="fa fa-location-dot me-1" aria-hidden="true"></i>{{venue}}{{^venue}}{{#str}}novenue, local_sellcourses{{/str}}{{/venue}}</div>
+            </div>
+            <div>
+                <div class="lx-meter lx-meter--{{meterclass}}" role="img" aria-label="{{#str}}seatsleft, local_sellcourses, {{available}}{{/str}}"><span style="width: {{pct}}%"></span></div>
+                <div class="lx-meter-label">{{#str}}seatsleftof, local_sellcourses, {"left": {{available}}, "capacity": {{capacity}} }{{/str}}</div>
+            </div>
+            <div class="lx-session__buy">
+                <div class="lx-session__price">
+                    {{#listprice}}<s class="lx-was">{{listprice}}</s>{{/listprice}}
+                    <strong>{{price}}</strong>
+                    {{#pricereason}}{{> local_sellcourses/badge}}{{/pricereason}}
+                </div>
+                {{#state}}{{> local_sellcourses/badge}}{{/state}}
+                {{#canbuy}}
+                <form method="post" action="{{actionurl}}" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="offerid" value="{{offerid}}">
+                    <label class="visually-hidden sr-only" for="qty-{{offerid}}">{{#str}}seats, local_sellcourses{{/str}}</label>
+                    <input class="form-control lx-qty" type="number" min="1" max="{{available}}" value="1" name="qty" id="qty-{{offerid}}">
+                    <button type="submit" class="mds-btn btn btn-primary mds-btn--size-md"><i class="fa fa-cart-plus me-2" aria-hidden="true"></i>{{#str}}addtocart, local_sellcourses{{/str}}</button>
+                </form>
+                {{/canbuy}}
+                {{#canwait}}
+                <form method="post" action="{{waitlisturl}}" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="join">
+                    <input type="hidden" name="sessionid" value="{{sessionid}}">
+                    <input type="hidden" name="productid" value="{{productid}}">
+                    <label class="visually-hidden sr-only" for="wqty-{{offerid}}">{{#str}}seats, local_sellcourses{{/str}}</label>
+                    <input class="form-control lx-qty" type="number" min="1" max="{{capacity}}" value="1" name="qty" id="wqty-{{offerid}}">
+                    <button type="submit" class="mds-btn btn btn-outline-primary mds-btn--size-md"><i class="fa fa-user-clock me-2" aria-hidden="true"></i>{{#str}}joinwaitlist, local_sellcourses{{/str}}</button>
+                </form>
+                {{/canwait}}
+                {{#onwaitlist}}
+                <form method="post" action="{{waitlisturl}}" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="leave">
+                    <input type="hidden" name="id" value="{{waitid}}">
+                    <span class="lx-sub m-0"><i class="fa fa-user-clock me-1" aria-hidden="true"></i>{{#str}}onwaitlist, local_sellcourses{{/str}}</span>
+                    <button type="submit" class="mds-btn btn btn-ghost mds-btn--size-sm">{{#str}}leavewaitlist, local_sellcourses{{/str}}</button>
+                </form>
+                {{/onwaitlist}}
+                {{#offered}}
+                <a class="mds-btn btn btn-primary mds-btn--size-md" href="{{waitlisturl}}?id={{waitid}}"><i class="fa fa-bell me-2" aria-hidden="true"></i>{{#str}}claimseat, local_sellcourses{{/str}}</a>
+                {{/offered}}
+            </div>
+        </div>
+        {{/sessions}}
+    </div>
+    {{/hassessions}}
+    {{^hassessions}}
+    <div class="lx-card lx-empty">
+        <div class="lx-empty__icon"><i class="fa fa-calendar-xmark" aria-hidden="true"></i></div>
+        <h3>{{#str}}empty_sessions, local_sellcourses{{/str}}</h3>
+        <p class="mb-0">{{#str}}empty_sessions_desc, local_sellcourses{{/str}}</p>
+    </div>
+    {{/hassessions}}
+    {{#privateurl}}
+    <div class="lx-card lx-cta mt-4">
+        <div class="lx-cta__icon"><i class="fa fa-people-group" aria-hidden="true"></i></div>
+        <div class="flex-grow-1">
+            <h3 class="h6 mb-1">{{#str}}private_cta_title, local_sellcourses{{/str}}</h3>
+            <p class="mb-0 text-muted">{{#str}}private_cta_desc, local_sellcourses{{/str}}</p>
+        </div>
+        <a class="mds-btn btn btn-secondary mds-btn--size-md" href="{{privateurl}}"><i class="fa fa-file-signature me-2" aria-hidden="true"></i>{{#str}}requestquote, local_sellcourses{{/str}}</a>
+    </div>
+    {{/privateurl}}
+</div>

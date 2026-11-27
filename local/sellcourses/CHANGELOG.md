@@ -1,0 +1,36 @@
+# Changelog
+
+## [v2.0.0] - 2026-11-27
+
+Phases 2, 3 and 4.
+
+- Pricing groups with percentage or fixed prices per course.
+- Purchase order required and format rules per account.
+- Invoice timing per account: each booking, monthly consolidated, or after the training. Invoice now for staff.
+- Credit notes and voids on cancellation.
+- Two-way Xero sync (contacts, invoices, payments, credit notes), with granular OAuth scopes, a sync log and recovery from deleted contacts and repeated sends.
+- Company portal with bookings, invoices, people and quotes tabs, and seat transfers to another date.
+- Waitlists with held offers.
+- Course prerequisites and validity (expiry) reminders.
+- Quotes for private training: requests, day rates, per-person and minimum charges, travel, held dates, and acceptance straight into a booking.
+- Promo codes and last-minute pricing.
+- Brands with their own catalogue, logo, colour and invoice details.
+- CSV import with a dry run for customers, courses and dates.
+- Reports with monthly, quarterly, 12-month and financial-year views and CSV export.
+- Public JSON feed and an embeddable website widget.
+- Privacy provider covers waitlists, seat moves, quotes and the Xero connection.
+
+## [v1.0.0] - 2026-11-26
+
+First release.
+
+- Training calendar, product pages and cart.
+- Shared session capacity across products, with seat holds and locking.
+- Checkout for individuals, companies and staff bookings on a customer's behalf.
+- Card (Moodle payment subsystem), invoice, external and complimentary payments.
+- Tax invoices with GST, payment terms and purchase order numbers.
+- Name, substitute or invite attendees after booking; automatic enrolment.
+- Versioned student and company terms with acceptance records.
+- Admin dashboard, sessions, attendee lists, products, venues, orders, customers and documents.
+- Scheduled tasks for expiring unpaid holds and reminding bookers about unnamed seats.
+- Privacy API provider. Tested on Moodle 4.5, 5.2 and 5.3.

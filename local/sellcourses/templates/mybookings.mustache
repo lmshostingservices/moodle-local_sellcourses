@@ -1,0 +1,91 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/mybookings
+
+    The user's orders and upcoming training.
+
+    Example context (json):
+    {"nav": {"items": []}, "orders": [{"reference": "SC-7K4Q2M", "url": "#", "created": "26 Nov", "customer": "Me", "seats": 2, "total": "$190.00", "status": {"label": "Paid", "variant": "success"} }], "hasorders": true, "training": [{"product": "Provide CPR", "dates": "Mon 1 Dec", "venue": "Perth"}], "hastraining": true, "catalogueurl": "#", "waits": [{"product": "Provide First Aid", "dates": "Tue 9 Feb", "seats": 1, "status": {"label": "Seat offered", "variant": "warning"}, "claimurl": "#", "until": "27 Nov, 9:00 am", "id": 3}], "haswaits": true, "quotes": [{"reference": "Q-4K7M2P", "product": "Provide First Aid", "participants": 12, "total": "$1,450.00", "status": {"label": "Sent", "variant": "primary"}, "url": "#"}], "hasquotes": true, "waitlisturl": "#", "returnurl": "#", "sesskey": "x"}
+}}
+<div class="local-sellcourses">
+    <div class="lx-hero">
+        <div>
+            <div class="lx-eyebrow">{{#str}}nav_mybookings, local_sellcourses{{/str}}</div>
+            <h2 class="lx-title">{{#str}}mybookings_title, local_sellcourses{{/str}}</h2>
+        </div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+    {{#hastraining}}
+    <h3 class="lx-section-title">{{#str}}upcomingtraining, local_sellcourses{{/str}}</h3>
+    <div class="lx-grid lx-grid--3 mb-4">
+        {{#training}}
+        <div class="lx-card"><div class="lx-eyebrow">{{dates}}</div><div class="fw-semibold">{{product}}</div>
+            <div class="small text-muted"><i class="fa fa-location-dot me-1" aria-hidden="true"></i>{{venue}}</div></div>
+        {{/training}}
+    </div>
+    {{/hastraining}}
+    {{#haswaits}}
+    <h3 class="lx-section-title">{{#str}}mywaitlists, local_sellcourses{{/str}}</h3>
+    <div class="lx-card lx-card--flush mb-4">
+        {{#waits}}
+        <div class="lx-session">
+            <div><div class="lx-session__date">{{product}}</div><div class="lx-session__venue">{{dates}} · {{#str}}nseats, local_sellcourses, {{seats}}{{/str}}</div></div>
+            <div>{{#status}}{{> local_sellcourses/badge}}{{/status}}{{#until}}<span class="lx-sub">{{#str}}offeruntil, local_sellcourses, {{until}}{{/str}}</span>{{/until}}</div>
+            <div class="lx-session__buy">
+                {{#claimurl}}<a class="mds-btn btn btn-primary mds-btn--size-md" href="{{claimurl}}"><i class="fa fa-bell me-2" aria-hidden="true"></i>{{#str}}claimseat, local_sellcourses{{/str}}</a>{{/claimurl}}
+                <form method="post" action="{{waitlisturl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="leave">
+                    <input type="hidden" name="id" value="{{id}}"><input type="hidden" name="returnurl" value="{{returnurl}}">
+                    <button type="submit" class="mds-btn btn btn-ghost mds-btn--size-sm">{{#str}}leavewaitlist, local_sellcourses{{/str}}</button>
+                </form>
+            </div>
+        </div>
+        {{/waits}}
+    </div>
+    {{/haswaits}}
+    {{#hasquotes}}
+    <h3 class="lx-section-title">{{#str}}myquotes, local_sellcourses{{/str}}</h3>
+    <div class="lx-grid lx-grid--3 mb-4">
+        {{#quotes}}
+        <a class="lx-card lx-card--interactive text-decoration-none" href="{{url}}">
+            <div class="d-flex justify-content-between align-items-start"><span class="lx-eyebrow">{{reference}}</span>{{#status}}{{> local_sellcourses/badge}}{{/status}}</div>
+            <div class="fw-semibold mt-1">{{product}}</div>
+            <div class="small text-muted">{{#str}}participantsn, local_sellcourses, {{participants}}{{/str}}{{#total}} · {{total}}{{/total}}</div>
+        </a>
+        {{/quotes}}
+    </div>
+    {{/hasquotes}}
+    <h3 class="lx-section-title">{{#str}}orders, local_sellcourses{{/str}}</h3>
+    {{#hasorders}}
+    <div class="lx-card lx-card--flush"><div class="lx-table-wrap">
+        <table class="lx-table">
+            <thead><tr><th scope="col">{{#str}}reference, local_sellcourses{{/str}}</th><th scope="col">{{#str}}customer, local_sellcourses{{/str}}</th><th scope="col" class="lx-num">{{#str}}seats, local_sellcourses{{/str}}</th><th scope="col" class="lx-num">{{#str}}total, local_sellcourses{{/str}}</th><th scope="col">{{#str}}status{{/str}}</th></tr></thead>
+            <tbody>
+            {{#orders}}<tr><td><a href="{{url}}"><strong>{{reference}}</strong></a><span class="lx-sub">{{created}}</span></td><td>{{customer}}</td><td class="lx-num">{{seats}}</td><td class="lx-num">{{total}}</td><td>{{#status}}{{> local_sellcourses/badge}}{{/status}}</td></tr>{{/orders}}
+            </tbody>
+        </table>
+    </div></div>
+    {{/hasorders}}
+    {{^hasorders}}
+    <div class="lx-card lx-empty">
+        <div class="lx-empty__icon"><i class="fa fa-receipt" aria-hidden="true"></i></div>
+        <h3>{{#str}}empty_orders, local_sellcourses{{/str}}</h3>
+        <a class="mds-btn btn btn-primary mds-btn--size-md" href="{{catalogueurl}}">{{#str}}browsetraining, local_sellcourses{{/str}}</a>
+    </div>
+    {{/hasorders}}
+</div>

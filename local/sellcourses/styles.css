@@ -1,0 +1,1152 @@
+/* Sell Courses: Moodle Design System tokens with the LMS Labs premium finish.
+   Scoped to .local-sellcourses so it never restyles the rest of the site.
+   Moodle 5.2+ provides --mds-* tokens; Moodle 4.5 falls back to the values below. */
+
+.local-sellcourses {
+    --lx-font: var(--mds-font-family-base, "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    --lx-blue: var(--mds-color-blue-500, #0f6cbf);
+    --lx-blue-hover: var(--mds-color-blue-600, #0c5ba1);
+    --lx-blue-tint: rgba(15, 108, 191, 0.08);
+    --lx-page: #f7f8fa;
+    --lx-surface: #fff;
+    --lx-surface-subtle: #f7f8fa;
+    --lx-surface-strong: #eef0f3;
+    --lx-border: #e1e4e8;
+    --lx-border-subtle: #eceef1;
+    --lx-border-control: #d5d9de;
+    --lx-text: #1d2125;
+    --lx-text-subtle: #3f464d;
+    --lx-text-muted: #6a737b;
+    --lx-success: #357a32;
+    --lx-success-tint: #edf5ec;
+    --lx-warning: #8a5a00;
+    --lx-warning-tint: #fdf4e3;
+    --lx-danger: #ca3120;
+    --lx-danger-tint: #fbecea;
+    --lx-info: #00707f;
+    --lx-info-tint: #e5f3f5;
+    --lx-ring: 0 0 0 3px rgba(15, 108, 191, 0.22);
+    --lx-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --lx-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+    --lx-shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.05);
+    --lx-ease: cubic-bezier(0.2, 0, 0, 1);
+    --lx-radius-sm: 6px;
+    --lx-radius: 8px;
+    --lx-radius-card: 12px;
+    font-family: var(--lx-font);
+    color: var(--lx-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+[data-bs-theme="dark"] .local-sellcourses {
+    --lx-blue: #3f89cc;
+    --lx-blue-hover: #5b9bd5;
+    --lx-blue-tint: rgba(63, 137, 204, 0.14);
+    --lx-page: #0e1115;
+    --lx-surface: #161a1f;
+    --lx-surface-subtle: #1c2127;
+    --lx-surface-strong: #252b32;
+    --lx-border: #2c333a;
+    --lx-border-subtle: #22282e;
+    --lx-border-control: #3a424a;
+    --lx-text: #e8eaed;
+    --lx-text-subtle: #c4c9cf;
+    --lx-text-muted: #8f959e;
+    --lx-success: #aecaad;
+    --lx-success-tint: rgba(93, 149, 91, 0.16);
+    --lx-warning: #f6ce95;
+    --lx-warning-tint: rgba(240, 173, 78, 0.14);
+    --lx-danger: #eaada6;
+    --lx-danger-tint: rgba(202, 49, 32, 0.16);
+    --lx-info: #99cdd5;
+    --lx-info-tint: rgba(51, 154, 171, 0.16);
+    --lx-ring: 0 0 0 3px rgba(111, 167, 217, 0.3);
+    --lx-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --lx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --lx-shadow-md: 0 8px 16px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Page shell */
+.local-sellcourses .lx-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.local-sellcourses .lx-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lx-text-muted);
+    margin-bottom: 4px;
+}
+.local-sellcourses .lx-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0;
+}
+.local-sellcourses .lx-lead {
+    color: var(--lx-text-subtle);
+    margin: 8px 0 0;
+    max-width: 60ch;
+}
+.local-sellcourses h2,
+.local-sellcourses h3 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+.local-sellcourses .lx-section {
+    margin-top: 32px;
+}
+.local-sellcourses .lx-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+}
+
+/* Cards */
+.local-sellcourses .lx-card {
+    background: var(--lx-surface);
+    border: 1px solid var(--lx-border);
+    border-radius: var(--lx-radius-card);
+    box-shadow: var(--lx-shadow-sm);
+    padding: 20px;
+}
+.local-sellcourses .lx-card--flush {
+    padding: 0;
+    overflow: hidden;
+}
+.local-sellcourses .lx-card--interactive {
+    transition:
+        box-shadow 0.2s var(--lx-ease),
+        transform 0.2s var(--lx-ease),
+        border-color 0.2s var(--lx-ease);
+}
+.local-sellcourses .lx-card--interactive:hover {
+    box-shadow: var(--lx-shadow-md);
+    transform: translateY(-1px);
+    border-color: var(--lx-border-control);
+}
+.local-sellcourses .lx-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .local-sellcourses .lx-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .local-sellcourses .lx-grid--3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .local-sellcourses .lx-grid--4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+.local-sellcourses .lx-split {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+    align-items: start;
+}
+.local-sellcourses {
+    container-type: inline-size;
+    container-name: lx;
+}
+
+@container lx (min-width: 700px) {
+    .local-sellcourses .lx-split {
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+}
+
+@container lx (max-width: 1099px) {
+    .local-sellcourses .lx-split.lx-split--wide {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@supports not (container-type: inline-size) {
+    @media (min-width: 1200px) {
+        .local-sellcourses .lx-split {
+            grid-template-columns: minmax(0, 1fr) 320px;
+        }
+    }
+}
+/* Forms inside the shop stack labels above fields, so they read well in any column width. */
+.local-sellcourses .lx-split .mform .fitem.row {
+    flex-direction: column;
+    margin-left: 0;
+    margin-right: 0;
+}
+.local-sellcourses .lx-split .mform .fitem.row > [class*="col-md-"] {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 label,
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 p {
+    margin: 0;
+}
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3:empty,
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 > label:empty {
+    display: none;
+}
+.local-sellcourses .lx-split .mform .form-control:not(.lx-qty) {
+    max-width: 100%;
+}
+.local-sellcourses .lx-split .mform .fgroup fieldset,
+.local-sellcourses .lx-split .mform fieldset.w-100 {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Product card */
+.local-sellcourses .lx-product {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+.local-sellcourses .lx-product__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--lx-blue-tint);
+    color: var(--lx-blue);
+    font-size: 1.1rem;
+}
+.local-sellcourses .lx-product__name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--lx-text);
+}
+.local-sellcourses .lx-product__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--lx-text-muted);
+    font-size: 0.875rem;
+}
+.local-sellcourses .lx-product__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--lx-border-subtle);
+}
+.local-sellcourses .lx-price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+.local-sellcourses .lx-price small {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--lx-text-muted);
+}
+
+/* Stats */
+.local-sellcourses .lx-stat-label {
+    font-size: 0.8125rem;
+    color: var(--lx-text-muted);
+    font-weight: 500;
+}
+.local-sellcourses .lx-stat {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+}
+.local-sellcourses .lx-stat-note {
+    font-size: 0.8125rem;
+    color: var(--lx-text-muted);
+    margin-top: 4px;
+}
+
+/* Capacity meter */
+.local-sellcourses .lx-meter {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--lx-surface-strong);
+    overflow: hidden;
+    min-width: 96px;
+}
+.local-sellcourses .lx-meter > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--lx-blue);
+    transition: width 0.4s var(--lx-ease);
+}
+.local-sellcourses .lx-meter--full > span {
+    background: var(--lx-danger);
+}
+.local-sellcourses .lx-meter--few > span {
+    background: #f0ad4e;
+}
+.local-sellcourses .lx-meter-label {
+    font-size: 0.8125rem;
+    color: var(--lx-text-muted);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+}
+.local-sellcourses .lx-stack {
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--lx-surface-strong);
+}
+.local-sellcourses .lx-stack > span {
+    display: block;
+    height: 100%;
+}
+.local-sellcourses .lx-stack > span + span {
+    box-shadow: inset 2px 0 0 var(--lx-surface);
+}
+.local-sellcourses .lx-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 0.75rem;
+    color: var(--lx-text-muted);
+    margin-top: 6px;
+}
+.local-sellcourses .lx-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+/* Tables */
+.local-sellcourses .lx-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+.local-sellcourses .lx-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lx-text-muted);
+    background: var(--lx-surface-subtle);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--lx-border);
+    white-space: nowrap;
+}
+.local-sellcourses .lx-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--lx-border-subtle);
+    vertical-align: middle;
+    color: var(--lx-text);
+}
+.local-sellcourses .lx-table tr:last-child td {
+    border-bottom: 0;
+}
+.local-sellcourses .lx-table tbody tr {
+    transition: background-color 0.15s var(--lx-ease);
+}
+.local-sellcourses .lx-table tbody tr:hover {
+    background: var(--lx-surface-subtle);
+}
+.local-sellcourses .lx-table .lx-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.local-sellcourses .lx-table .lx-sub {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--lx-text-muted);
+}
+.local-sellcourses .lx-table-wrap {
+    overflow-x: auto;
+}
+
+/* Badges (MDS badge: label only, short) */
+.local-sellcourses .lx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--lx-radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+.local-sellcourses .lx-badge--success {
+    background: var(--lx-success-tint);
+    color: var(--lx-success);
+    border-color: rgba(53, 122, 50, 0.2);
+}
+.local-sellcourses .lx-badge--warning {
+    background: var(--lx-warning-tint);
+    color: var(--lx-warning);
+    border-color: rgba(240, 173, 78, 0.35);
+}
+.local-sellcourses .lx-badge--danger {
+    background: var(--lx-danger-tint);
+    color: var(--lx-danger);
+    border-color: rgba(202, 49, 32, 0.2);
+}
+.local-sellcourses .lx-badge--info {
+    background: var(--lx-info-tint);
+    color: var(--lx-info);
+    border-color: rgba(0, 129, 150, 0.2);
+}
+.local-sellcourses .lx-badge--primary {
+    background: var(--lx-blue-tint);
+    color: var(--lx-blue);
+    border-color: rgba(15, 108, 191, 0.2);
+}
+.local-sellcourses .lx-badge--secondary {
+    background: var(--lx-surface-strong);
+    color: var(--lx-text-subtle);
+    border-color: var(--lx-border);
+}
+
+/* Nav pills (MDS nav pill, premium: selected = raised white chip) */
+.local-sellcourses .lx-nav {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--lx-surface-strong);
+    margin-bottom: 24px;
+}
+.local-sellcourses .lx-nav a {
+    padding: 6px 14px;
+    border-radius: var(--lx-radius-sm);
+    color: var(--lx-text-subtle);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition:
+        background-color 0.15s var(--lx-ease),
+        color 0.15s var(--lx-ease);
+}
+.local-sellcourses .lx-nav a:hover {
+    color: var(--lx-text);
+    background: rgba(255, 255, 255, 0.5);
+}
+.local-sellcourses .lx-nav a[aria-current="page"] {
+    background: var(--lx-surface);
+    color: var(--lx-text);
+    box-shadow: var(--lx-shadow-sm);
+}
+.local-sellcourses .lx-nav a:focus-visible {
+    outline: 2px solid var(--lx-blue);
+    outline-offset: 1px;
+    box-shadow: var(--lx-ring);
+}
+
+/* MDS buttons with the premium finish */
+.local-sellcourses .mds-btn.btn {
+    border-radius: var(--lx-radius);
+    font-weight: 500;
+    transition:
+        background-color 0.15s var(--lx-ease),
+        border-color 0.15s var(--lx-ease),
+        box-shadow 0.15s var(--lx-ease),
+        transform 0.15s var(--lx-ease);
+}
+.local-sellcourses .mds-btn.btn:active:not(:disabled) {
+    transform: translateY(0.5px);
+}
+.local-sellcourses .mds-btn.btn-primary {
+    box-shadow:
+        var(--lx-shadow-xs),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.local-sellcourses .mds-btn.btn-secondary {
+    background: var(--lx-surface);
+    color: var(--lx-text);
+    border-color: transparent;
+    box-shadow:
+        var(--lx-shadow-xs),
+        inset 0 0 0 1px var(--lx-border-control);
+}
+.local-sellcourses .mds-btn.btn-secondary:hover {
+    background: var(--lx-surface-subtle);
+}
+.local-sellcourses .mds-btn.btn-ghost {
+    color: var(--lx-text-subtle);
+    background: transparent;
+}
+.local-sellcourses .mds-btn.btn-ghost:hover {
+    background: var(--lx-surface-strong);
+    color: var(--lx-text);
+}
+.local-sellcourses .mds-btn.btn:focus-visible {
+    box-shadow: var(--lx-ring);
+}
+.local-sellcourses .mds-btn--size-sm {
+    border-radius: var(--lx-radius-sm);
+}
+
+/* Fields inside our pages */
+.local-sellcourses .form-control,
+.local-sellcourses .form-select,
+.local-sellcourses .custom-select {
+    border-radius: var(--lx-radius);
+    border-color: var(--lx-border-control);
+    box-shadow: var(--lx-shadow-xs);
+    transition:
+        border-color 0.15s var(--lx-ease),
+        box-shadow 0.15s var(--lx-ease);
+}
+.local-sellcourses .form-control:focus,
+.local-sellcourses .form-select:focus,
+.local-sellcourses .custom-select:focus {
+    border-color: var(--lx-blue);
+    box-shadow: var(--lx-ring);
+}
+.local-sellcourses .lx-qty {
+    width: 72px;
+    display: inline-block;
+}
+
+/* Summary panel */
+.local-sellcourses .lx-summary {
+    position: sticky;
+    top: 80px;
+}
+.local-sellcourses .lx-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--lx-text-subtle);
+}
+.local-sellcourses .lx-summary-row--total {
+    border-top: 1px solid var(--lx-border);
+    margin-top: 8px;
+    padding-top: 12px;
+    color: var(--lx-text);
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+.local-sellcourses .lx-kv {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    font-size: 0.9375rem;
+    margin: 0;
+}
+.local-sellcourses .lx-kv dt {
+    color: var(--lx-text-muted);
+    font-weight: 500;
+}
+.local-sellcourses .lx-kv dd {
+    margin: 0;
+}
+
+/* Alerts and empty states */
+.local-sellcourses .lx-callout {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: var(--lx-radius-card);
+    border: 1px solid;
+    margin-bottom: 16px;
+}
+.local-sellcourses .lx-callout--info {
+    background: var(--lx-blue-tint);
+    border-color: rgba(15, 108, 191, 0.25);
+}
+.local-sellcourses .lx-callout--success {
+    background: var(--lx-success-tint);
+    border-color: rgba(53, 122, 50, 0.25);
+}
+.local-sellcourses .lx-callout--warning {
+    background: var(--lx-warning-tint);
+    border-color: rgba(240, 173, 78, 0.4);
+}
+.local-sellcourses .lx-callout .fa {
+    margin-top: 3px;
+}
+.local-sellcourses .lx-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--lx-text-muted);
+}
+.local-sellcourses .lx-empty .lx-empty__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--lx-surface-strong);
+    color: var(--lx-text-muted);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+.local-sellcourses .lx-empty h3 {
+    font-size: 1.125rem;
+    color: var(--lx-text);
+    margin-bottom: 4px;
+}
+
+/* Session rows on the product page */
+.local-sellcourses .lx-session {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--lx-border-subtle);
+}
+.local-sellcourses .lx-session:last-child {
+    border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .local-sellcourses .lx-session {
+        grid-template-columns: minmax(0, 1.6fr) 1fr auto;
+    }
+}
+.local-sellcourses .lx-session__date {
+    font-weight: 600;
+}
+.local-sellcourses .lx-session__venue {
+    color: var(--lx-text-muted);
+    font-size: 0.875rem;
+}
+.local-sellcourses .lx-session__buy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Moodle forms rendered inside the shell */
+.local-sellcourses .mform fieldset.collapsible,
+.local-sellcourses .mform fieldset {
+    background: var(--lx-surface);
+    border: 1px solid var(--lx-border);
+    border-radius: var(--lx-radius-card);
+    box-shadow: var(--lx-shadow-sm);
+    padding: 8px 20px 12px;
+    margin-bottom: 16px;
+}
+.local-sellcourses .mform fieldset legend,
+.local-sellcourses .mform fieldset .ftoggler {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Invoice */
+.local-sellcourses .lx-invoice {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+@media print {
+    .local-sellcourses .lx-noprint,
+    .path-local-sellcourses:not(#lx) #page-header,
+    .path-local-sellcourses:not(#lx) .navbar,
+    .path-local-sellcourses:not(#lx) .drawer-toggles,
+    .path-local-sellcourses:not(#lx) #page-footer,
+    .path-local-sellcourses:not(#lx) .secondary-navigation {
+        display: none;
+    }
+    .local-sellcourses .lx-card {
+        box-shadow: none;
+        border: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .local-sellcourses *,
+    .local-sellcourses *::before,
+    .local-sellcourses *::after {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* Premium overrides that must beat Moodle 5.2+ core MDS button and table rules (":not(#lx)" lifts specificity). */
+.local-sellcourses .mds-btn.btn.btn-secondary:not(#lx) {
+    background-color: var(--lx-surface);
+    color: var(--lx-text);
+    border: 1px solid var(--lx-border-control);
+    box-shadow: var(--lx-shadow-xs);
+}
+.local-sellcourses .mds-btn.btn.btn-secondary:not(#lx):hover {
+    background-color: var(--lx-surface-subtle);
+    border-color: var(--lx-border-strong, #b9bfc6);
+}
+.local-sellcourses .mds-btn.btn.mds-btn--size-sm:not(#lx) {
+    padding: 4px 12px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border-radius: var(--lx-radius-sm);
+}
+.local-sellcourses .mds-btn.btn.btn-outline-primary:not(#lx) {
+    background-color: var(--lx-surface);
+}
+.local-sellcourses .mds-btn.btn.btn-outline-primary:not(#lx):hover {
+    background-color: var(--lx-accent-soft, rgba(15, 108, 191, 0.08));
+    color: var(--lx-accent, #0f6cbf);
+}
+.local-sellcourses .mds-btn.btn.btn-outline-secondary:not(#lx) {
+    background-color: var(--lx-surface);
+    color: var(--lx-text);
+    border-color: var(--lx-border-control);
+}
+.local-sellcourses .mds-btn.btn.btn-outline-secondary:not(#lx):hover {
+    background-color: var(--lx-surface-subtle);
+}
+.local-sellcourses .lx-table:not(#lx) :is(th, td) {
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+}
+.local-sellcourses .lx-table td:first-child a {
+    white-space: nowrap;
+}
+/* Required markers sit next to the label when labels are stacked. */
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 .ms-auto:not(#lx),
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 .ml-auto:not(#lx) {
+    margin-left: 4px;
+}
+.local-sellcourses .lx-split .mform .fitem.row > .col-md-3 > .form-label-addon {
+    margin-left: 4px;
+}
+.local-sellcourses .mform .btn.btn-secondary:not(#lx) {
+    background-color: var(--lx-surface);
+    color: var(--lx-text);
+    border: 1px solid var(--lx-border-control);
+    box-shadow: var(--lx-shadow-xs);
+    border-radius: var(--lx-radius);
+}
+.local-sellcourses .mform .btn.btn-primary:not(#lx) {
+    border-radius: var(--lx-radius);
+    font-weight: 500;
+}
+.local-sellcourses :is(.lx-nav a, .lx-table a, .lx-card a, .lx-attention a, .breadcrumb a):not(#lx) {
+    text-decoration: none;
+}
+.local-sellcourses :is(.lx-table a, .lx-card a):not(.btn):not(#lx):hover {
+    text-decoration: underline;
+}
+
+/* Phase 2 to 4: setup tiles */
+.local-sellcourses .lx-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--lx-text);
+    text-decoration: none;
+}
+.local-sellcourses .lx-tile:hover {
+    color: var(--lx-text);
+    text-decoration: none;
+}
+.local-sellcourses .lx-tile__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--lx-radius);
+    background: var(--lx-blue-tint);
+    color: var(--lx-blue);
+    font-size: 1.125rem;
+    margin-bottom: 6px;
+}
+.local-sellcourses .lx-tile__title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+.local-sellcourses .lx-tile__desc {
+    color: var(--lx-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+.local-sellcourses .lx-tile__meta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--lx-text-subtle);
+}
+
+/* Small things */
+.local-sellcourses .lx-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    vertical-align: -2px;
+    margin-right: 6px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.local-sellcourses .lx-code {
+    font-family: var(--mds-font-family-monospace, Menlo, Consolas, monospace);
+    font-size: 0.8125rem;
+    color: var(--lx-text);
+    background: var(--lx-surface-subtle);
+    border: 1px solid var(--lx-border-subtle);
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+.local-sellcourses pre.lx-code {
+    display: block;
+    padding: 14px 16px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: all;
+}
+.local-sellcourses .lx-preline {
+    white-space: pre-line;
+}
+.local-sellcourses .lx-lead {
+    color: var(--lx-text-muted);
+    max-width: 62ch;
+}
+.local-sellcourses .lx-card--subtle {
+    background: var(--lx-surface-subtle);
+    box-shadow: none;
+}
+.local-sellcourses .lx-alert {
+    border-radius: var(--lx-radius-card);
+}
+.local-sellcourses .lx-was {
+    color: var(--lx-text-muted);
+    font-weight: 400;
+    margin-right: 4px;
+}
+.local-sellcourses .lx-tagline {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Fact strip (quote, Xero) */
+.local-sellcourses .lx-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--lx-border-subtle);
+    border: 1px solid var(--lx-border);
+    border-radius: var(--lx-radius-card);
+    overflow: hidden;
+}
+.local-sellcourses .lx-fact {
+    background: var(--lx-surface);
+    padding: 14px 16px;
+}
+.local-sellcourses .lx-fact__label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--lx-text-muted);
+    font-weight: 500;
+}
+.local-sellcourses .lx-fact__value {
+    margin-top: 4px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reports: bar lists and month columns */
+.local-sellcourses .lx-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.local-sellcourses .lx-bar__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+.local-sellcourses .lx-bar__name {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.local-sellcourses .lx-bar__value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.local-sellcourses .lx-bar__track {
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: var(--lx-surface-strong);
+    overflow: hidden;
+}
+.local-sellcourses .lx-bar__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--lx-blue);
+    transition: width 0.25s var(--lx-ease);
+}
+.local-sellcourses .lx-bar__sub {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: var(--lx-text-muted);
+}
+.local-sellcourses .lx-cols {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 200px;
+}
+.local-sellcourses .lx-col {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.local-sellcourses .lx-col__track {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 6px;
+    background: var(--lx-surface-subtle);
+}
+.local-sellcourses .lx-col__fill {
+    width: 100%;
+    min-height: 2px;
+    border-radius: 6px;
+    background: var(--lx-blue);
+}
+.local-sellcourses .lx-col:hover .lx-col__fill {
+    background: var(--lx-blue-hover);
+}
+.local-sellcourses .lx-col__label {
+    font-size: 0.6875rem;
+    color: var(--lx-text-muted);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Shop additions */
+.local-sellcourses .lx-session--highlight {
+    background: var(--lx-blue-tint);
+    box-shadow: inset 3px 0 0 var(--lx-blue);
+}
+.local-sellcourses .lx-session__price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+.local-sellcourses .lx-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+.local-sellcourses .lx-cta__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lx-blue-tint);
+    color: var(--lx-blue);
+    font-size: 1.25rem;
+}
+.local-sellcourses .lx-promo {
+    padding-top: 16px;
+    border-top: 1px solid var(--lx-border-subtle);
+}
+.local-sellcourses .lx-promo .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+.local-sellcourses .lx-summary-row--discount {
+    color: var(--lx-success);
+    font-weight: 500;
+}
+.local-sellcourses .lx-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+.local-sellcourses .lx-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--lx-border);
+    border-radius: var(--lx-radius-card);
+    background: var(--lx-surface);
+    cursor: pointer;
+    transition:
+        border-color 0.15s var(--lx-ease),
+        background-color 0.15s var(--lx-ease);
+}
+.local-sellcourses .lx-choice:hover {
+    border-color: var(--lx-border-control);
+}
+.local-sellcourses .lx-choice:has(input:checked) {
+    border-color: var(--lx-blue);
+    background: var(--lx-blue-tint);
+    box-shadow: 0 0 0 1px var(--lx-blue);
+}
+.local-sellcourses .lx-choice .form-check-input:not(#lx) {
+    position: static;
+    float: none;
+    margin: 0;
+    flex: none;
+}
+.local-sellcourses .lx-choice .lx-sub {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--lx-text-muted);
+}
+.local-sellcourses .lx-nav--sub {
+    display: flex;
+    background: transparent;
+    padding: 0;
+    gap: 2px;
+    border-bottom: 1px solid var(--lx-border);
+    border-radius: 0;
+}
+.local-sellcourses .lx-nav--sub a {
+    border-radius: 0;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+}
+.local-sellcourses .lx-nav--sub a:hover {
+    background: transparent;
+}
+.local-sellcourses .lx-nav--sub a[aria-current="page"] {
+    background: transparent;
+    box-shadow: none;
+    border-bottom-color: var(--lx-blue);
+}
+
+/* Brands */
+.local-sellcourses.lx-branded .lx-eyebrow,
+.local-sellcourses.lx-branded .lx-product__icon {
+    color: var(--lx-brand);
+}
+.local-sellcourses.lx-branded .lx-hero {
+    border-top: 4px solid var(--lx-brand);
+    padding-top: 16px;
+}
+.local-sellcourses .lx-brand-logo {
+    display: block;
+    max-height: 48px;
+    max-width: 220px;
+    margin-bottom: 12px;
+}
+
+/* Invoices */
+.local-sellcourses .lx-invoice__sheet {
+    padding: 40px;
+    border-top: 4px solid var(--lx-brand, var(--lx-blue));
+}
+.local-sellcourses .lx-invoice__logo {
+    display: block;
+    max-height: 56px;
+    max-width: 240px;
+    margin-bottom: 12px;
+}
+.local-sellcourses .lx-invoice__totals {
+    max-width: 320px;
+}
+.local-sellcourses .lx-widget-preview {
+    background: var(--lx-surface-subtle);
+}
+
+@media (max-width: 575.98px) {
+    .local-sellcourses .lx-invoice__sheet {
+        padding: 20px;
+    }
+    .local-sellcourses .lx-cols {
+        height: 140px;
+    }
+}
+
+/* Cart table: give the course column room, stack the list price above the paid price */
+.local-sellcourses .lx-table--cart td:first-child {
+    min-width: 12rem;
+}
+.local-sellcourses .lx-table--cart .lx-num {
+    white-space: normal;
+}
+.local-sellcourses .lx-table--cart .lx-was {
+    display: block;
+    font-size: 0.8125rem;
+}
+.local-sellcourses .lx-table--cart :is(th, td):not(#lx):not(:first-child) {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* Gap utilities for Moodle 4.5 (Bootstrap 4 has none); same values as Bootstrap 5 */
+.local-sellcourses .gap-1 {
+    gap: 0.25rem;
+}
+.local-sellcourses .gap-2 {
+    gap: 0.5rem;
+}
+.local-sellcourses .gap-3 {
+    gap: 1rem;
+}
+
+/* Full-width buttons keep their label centred (MDS 5.x buttons are inline-flex, start aligned) */
+.local-sellcourses .mds-btn.w-100:not(#lx) {
+    justify-content: center;
+}

@@ -1,0 +1,113 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/quote
+
+    A quote for private training, as the customer sees it.
+
+    Example context (json):
+    {"reference": "Q-4K7M2P", "status": {"label": "Sent", "variant": "primary"}, "product": "Provide First Aid", "customer": "Bayside Freight", "participants": 12, "days": 1, "location": "Fremantle", "venue": "", "date": "Tue 10 Feb 2027, 8:30 am", "preferreddates": "Any Tuesday", "validuntil": "26 Dec 2026", "lines": [{"description": "Trainer day rate", "quantity": "1", "unit": "$1,450.00", "total": "$1,450.00"}], "haslines": true, "totals": {"subtotal": "$1,450.00", "gst": "$131.82", "total": "$1,450.00", "gstinclusive": true}, "pending": false, "canaccept": true, "candecline": true, "porequired": true, "poformat": "PO-######", "terms": [{"id": 1, "title": "Company booking terms", "url": "#", "required": true}], "errors": [], "orderurl": "", "actionurl": "#", "sesskey": "x", "nav": {"items": []} }
+}}
+<div class="local-sellcourses">
+    <div class="lx-hero">
+        <div>
+            <div class="lx-eyebrow">{{#str}}quote, local_sellcourses{{/str}} {{reference}}</div>
+            <h2 class="lx-title">{{product}}</h2>
+            <div class="lx-product__meta mt-2">
+                <span><i class="fa fa-building me-1" aria-hidden="true"></i>{{customer}}</span>
+                <span><i class="fa fa-users me-1" aria-hidden="true"></i>{{#str}}participantsn, local_sellcourses, {{participants}}{{/str}}</span>
+            </div>
+        </div>
+        <div>{{#status}}{{> local_sellcourses/badge}}{{/status}}</div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+    {{#errors}}<div class="alert alert-danger lx-alert">{{.}}</div>{{/errors}}
+    {{#pending}}
+    <div class="lx-card lx-empty">
+        <div class="lx-empty__icon"><i class="fa fa-hourglass-half" aria-hidden="true"></i></div>
+        <h3>{{#str}}status_requested, local_sellcourses{{/str}}</h3>
+        <p class="mb-0">{{#str}}quote_pending, local_sellcourses{{/str}}</p>
+    </div>
+    {{/pending}}
+    {{^pending}}
+    <div class="lx-split">
+        <div>
+            <div class="lx-card mb-4">
+                <dl class="lx-kv mb-0">
+                    <dt>{{#str}}quote_when, local_sellcourses{{/str}}</dt>
+                    <dd>{{#date}}{{date}}{{/date}}{{^date}}{{#str}}quote_datetbc, local_sellcourses, {{preferreddates}}{{/str}}{{/date}}</dd>
+                    <dt>{{#str}}quote_where, local_sellcourses{{/str}}</dt>
+                    <dd>{{#venue}}{{venue}}{{/venue}}{{^venue}}{{location}}{{/venue}}</dd>
+                    {{#validuntil}}<dt>{{#str}}validuntil, local_sellcourses{{/str}}</dt><dd>{{validuntil}}</dd>{{/validuntil}}
+                </dl>
+            </div>
+            {{#haslines}}
+            <div class="lx-card lx-card--flush">
+                <div class="lx-table-wrap">
+                <table class="lx-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}description, local_sellcourses{{/str}}</th>
+                        <th scope="col" class="lx-num">{{#str}}qty, local_sellcourses{{/str}}</th>
+                        <th scope="col" class="lx-num">{{#str}}each, local_sellcourses{{/str}}</th>
+                        <th scope="col" class="lx-num">{{#str}}linetotal, local_sellcourses{{/str}}</th>
+                    </tr></thead>
+                    <tbody>
+                    {{#lines}}
+                    <tr><td>{{description}}</td><td class="lx-num">{{quantity}}</td><td class="lx-num">{{unit}}</td><td class="lx-num"><strong>{{total}}</strong></td></tr>
+                    {{/lines}}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            {{/haslines}}
+        </div>
+        <aside class="lx-card lx-summary">
+            <h3 class="lx-section-title">{{#str}}ordersummary, local_sellcourses{{/str}}</h3>
+            {{#totals}}{{> local_sellcourses/summary}}{{/totals}}
+            {{#orderurl}}
+            <a class="mds-btn btn btn-primary mds-btn--size-lg w-100 mt-3" href="{{orderurl}}">{{#str}}vieworder, local_sellcourses{{/str}}</a>
+            {{/orderurl}}
+            {{#canaccept}}
+            <form method="post" action="{{actionurl}}" class="mt-3">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="accept">
+                <p class="small text-muted">{{#str}}quote_acceptlead, local_sellcourses{{/str}}</p>
+                <div class="mb-3">
+                    <label class="form-label" for="lx-po">{{#str}}ponumber, local_sellcourses{{/str}}{{#porequired}} *{{/porequired}}</label>
+                    <input class="form-control" type="text" id="lx-po" name="ponumber" {{#porequired}}required{{/porequired}}>
+                    {{#poformat}}<div class="form-text">{{#str}}ponumberformat, local_sellcourses, {{poformat}}{{/str}}</div>{{/poformat}}
+                </div>
+                {{#terms}}
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" value="1" name="terms_{{id}}" id="lx-terms-{{id}}" {{#required}}required{{/required}}>
+                    <label class="form-check-label small" for="lx-terms-{{id}}">{{#str}}iaccept, local_sellcourses{{/str}} <a href="{{url}}" target="_blank">{{title}}</a></label>
+                </div>
+                {{/terms}}
+                <button type="submit" class="mds-btn btn btn-primary mds-btn--size-lg w-100 mt-2"><i class="fa fa-check me-2" aria-hidden="true"></i>{{#str}}acceptquote, local_sellcourses{{/str}}</button>
+            </form>
+            {{/canaccept}}
+            {{#candecline}}
+            <form method="post" action="{{actionurl}}" class="mt-2">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="decline">
+                <button type="submit" class="mds-btn btn btn-ghost mds-btn--size-md w-100">{{#str}}declinequote, local_sellcourses{{/str}}</button>
+            </form>
+            {{/candecline}}
+        </aside>
+    </div>
+    {{/pending}}
+</div>

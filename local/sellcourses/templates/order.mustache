@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/order
+
+    An order: status, payment, seats and attendees.
+
+    Example context (json):
+    {"reference": "SC-7K4Q2M", "status": {"label": "Paid", "variant": "success"}, "customer": "Kestrel Ridge Training", "booker": "Sam Lee", "created": "26 Nov 2026", "paymentpath": "Card", "ponumber": "", "seats": [{"product": "Provide CPR", "dates": "Mon 1 Dec", "attendee": "Ava Chen", "status": {"label": "Booked", "variant": "success"}, "nominateurl": "", "transferurl": "#"}], "quoteref": "Q-4K7M2P", "promocode": "", "totals": {"subtotal": "$95.00", "gst": "$8.64", "total": "$95.00", "gstinclusive": true}, "nav": {"items": []} }
+}}
+<div class="local-sellcourses">
+    <div class="lx-hero">
+        <div>
+            <div class="lx-eyebrow">{{#str}}order, local_sellcourses{{/str}}</div>
+            <h2 class="lx-title">{{reference}} {{#status}}{{> local_sellcourses/badge}}{{/status}}</h2>
+            <p class="lx-lead">{{#str}}orderplaced, local_sellcourses, {"date": {{#quote}}{{created}}{{/quote}}, "booker": {{#quote}}{{booker}}{{/quote}} }{{/str}}</p>
+        </div>
+        <div class="d-flex gap-2 lx-noprint">
+            {{#invoiceurl}}<a class="mds-btn btn btn-secondary mds-btn--size-md" href="{{invoiceurl}}"><i class="fa fa-file-invoice me-2" aria-hidden="true"></i>{{#str}}viewinvoice, local_sellcourses{{/str}}</a>{{/invoiceurl}}
+        </div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+
+    {{#justpaid}}<div class="lx-callout lx-callout--success"><i class="fa fa-circle-check text-success" aria-hidden="true"></i><div><strong>{{#str}}callout_paid, local_sellcourses{{/str}}</strong><div>{{#str}}callout_paid_desc, local_sellcourses{{/str}}</div></div></div>{{/justpaid}}
+    {{#awaitingpayment}}
+    <div class="lx-callout lx-callout--warning">
+        <i class="fa fa-hourglass-half" aria-hidden="true"></i>
+        <div class="flex-grow-1"><strong>{{#str}}callout_pay, local_sellcourses{{/str}}</strong>
+            <div>{{#str}}callout_pay_desc, local_sellcourses, {{holdexpiry}}{{/str}}</div></div>
+        {{#paybutton}}
+        <button type="button" class="mds-btn btn btn-primary mds-btn--size-md"
+            data-action="core_payment/triggerPayment" data-component="local_sellcourses" data-paymentarea="order"
+            data-itemid="{{orderid}}" data-cost="{{cost}}" data-successurl="{{successurl}}" data-description="{{description}}">
+            <i class="fa fa-credit-card me-2" aria-hidden="true"></i>{{#str}}paynow, local_sellcourses, {{total}}{{/str}}</button>
+        {{/paybutton}}
+    </div>
+    {{/awaitingpayment}}
+    {{#expired}}<div class="lx-callout lx-callout--warning"><i class="fa fa-clock-rotate-left" aria-hidden="true"></i><div><strong>{{#str}}callout_expired, local_sellcourses{{/str}}</strong><div>{{#str}}callout_expired_desc, local_sellcourses{{/str}}</div></div></div>{{/expired}}
+    {{#invoicedue}}<div class="lx-callout lx-callout--info"><i class="fa fa-file-invoice-dollar" aria-hidden="true"></i><div><strong>{{#str}}callout_invoice, local_sellcourses, {{invoicedue}}{{/str}}</strong>{{#paymentinstructions}}<div>{{{paymentinstructions}}}</div>{{/paymentinstructions}}</div></div>{{/invoicedue}}
+    {{#unnamed}}<div class="lx-callout lx-callout--info"><i class="fa fa-user-plus" aria-hidden="true"></i><div><strong>{{#str}}callout_unnamed, local_sellcourses, {{unnamed}}{{/str}}</strong><div>{{#str}}callout_unnamed_desc, local_sellcourses{{/str}}</div></div></div>{{/unnamed}}
+
+    <div class="lx-split lx-split--wide">
+        <div class="lx-card lx-card--flush">
+            <div class="lx-table-wrap">
+            <table class="lx-table">
+                <thead><tr>
+                    <th scope="col">{{#str}}training, local_sellcourses{{/str}}</th>
+                    <th scope="col">{{#str}}attendee, local_sellcourses{{/str}}</th>
+                    <th scope="col">{{#str}}status{{/str}}</th>
+                    <th scope="col"><span class="visually-hidden sr-only">{{#str}}actions{{/str}}</span></th>
+                </tr></thead>
+                <tbody>
+                {{#seats}}
+                <tr>
+                    <td><strong>{{product}}</strong><span class="lx-sub">{{dates}}{{#venue}} · {{venue}}{{/venue}}</span></td>
+                    <td>{{#attendee}}{{attendee}}<span class="lx-sub">{{email}}</span>{{/attendee}}{{^attendee}}{{#invited}}<span class="lx-sub">{{#str}}invitesentto, local_sellcourses, {{invited}}{{/str}}</span>{{/invited}}{{^invited}}<span class="text-muted">{{#str}}notnamedyet, local_sellcourses{{/str}}</span>{{/invited}}{{/attendee}}</td>
+                    <td>{{#status}}{{> local_sellcourses/badge}}{{/status}}</td>
+                    <td class="lx-num">{{#nominateurl}}<a class="mds-btn btn btn-outline-primary mds-btn--size-sm" href="{{nominateurl}}">{{#attendee}}{{#str}}substitute, local_sellcourses{{/str}}{{/attendee}}{{^attendee}}{{#str}}nameattendee, local_sellcourses{{/str}}{{/attendee}}</a>{{/nominateurl}}
+                        {{#transferurl}}<a class="mds-btn btn btn-ghost mds-btn--size-sm" href="{{transferurl}}"><i class="fa fa-right-left me-1" aria-hidden="true"></i>{{#str}}changedate, local_sellcourses{{/str}}</a>{{/transferurl}}</td>
+                </tr>
+                {{/seats}}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        <aside class="lx-card">
+            <h3 class="lx-section-title">{{#str}}details, local_sellcourses{{/str}}</h3>
+            <dl class="lx-kv mb-3">
+                <dt>{{#str}}customer, local_sellcourses{{/str}}</dt><dd>{{customer}}</dd>
+                <dt>{{#str}}paymentmethod, local_sellcourses{{/str}}</dt><dd>{{paymentpath}}</dd>
+                {{#ponumber}}<dt>{{#str}}ponumber, local_sellcourses{{/str}}</dt><dd>{{ponumber}}</dd>{{/ponumber}}
+                {{#quoteref}}<dt>{{#str}}quote, local_sellcourses{{/str}}</dt><dd>{{quoteref}}</dd>{{/quoteref}}
+                {{#promocode}}<dt>{{#str}}promocode, local_sellcourses{{/str}}</dt><dd>{{promocode}}</dd>{{/promocode}}
+                {{#invoicenumber}}<dt>{{#str}}invoice, local_sellcourses{{/str}}</dt><dd>{{invoicenumber}}</dd>{{/invoicenumber}}
+            </dl>
+            {{#totals}}{{> local_sellcourses/summary}}{{/totals}}
+        </aside>
+    </div>
+</div>

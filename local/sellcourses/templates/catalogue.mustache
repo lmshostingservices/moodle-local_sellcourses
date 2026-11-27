@@ -1,0 +1,74 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/catalogue
+
+    Public catalogue of training products.
+
+    Example context (json):
+    {"title": "Book training", "nav": {"items": []}, "products": [{"name": "Provide CPR", "code": "HLTAID009", "url": "#", "price": "$95.00", "delivery": "Face to face", "duration": "3 hours", "nextdate": "Mon 1 Dec", "sessions": 4, "icon": "fa-heart-pulse", "deal": true, "private": true}], "hasproducts": true, "brands": {"items": [{"label": "All brands", "url": "#", "selected": true}], "sub": true}, "accent": "", "logourl": ""}
+}}
+<div class="local-sellcourses{{#accent}} lx-branded{{/accent}}"{{#accent}} style="--lx-brand: {{accent}}"{{/accent}}>
+    <div class="lx-hero">
+        <div>
+            {{#logourl}}<img class="lx-brand-logo" src="{{logourl}}" alt="">{{/logourl}}
+            <div class="lx-eyebrow">{{#str}}catalogue_eyebrow, local_sellcourses{{/str}}</div>
+            <h2 class="lx-title">{{title}}</h2>
+            <p class="lx-lead">{{#str}}catalogue_lead, local_sellcourses{{/str}}</p>
+        </div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+    {{#brands}}{{> local_sellcourses/nav}}{{/brands}}
+    {{#hasproducts}}
+    <div class="lx-grid lx-grid--3">
+        {{#products}}
+        <a class="lx-card lx-card--interactive lx-product text-reset text-decoration-none" href="{{url}}">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+                <span class="lx-product__icon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+                <span class="d-flex gap-1 flex-wrap justify-content-end">
+                    {{#deal}}<span class="lx-badge lx-badge--warning">{{#str}}status_lastminute, local_sellcourses{{/str}}</span>{{/deal}}
+                    {{#code}}<span class="lx-badge lx-badge--secondary">{{code}}</span>{{/code}}
+                </span>
+            </div>
+            <div>
+                <h3 class="lx-product__name">{{name}}</h3>
+                <div class="lx-product__meta mt-1">
+                    <span><i class="fa fa-chalkboard-user me-1" aria-hidden="true"></i>{{delivery}}</span>
+                    {{#duration}}<span><i class="fa fa-clock me-1" aria-hidden="true"></i>{{duration}}</span>{{/duration}}
+                </div>
+            </div>
+            {{#summary}}<div class="text-muted small">{{summary}}</div>{{/summary}}
+            <div class="lx-product__foot">
+                <div class="lx-price">{{price}} <small>{{#str}}perperson, local_sellcourses{{/str}}</small></div>
+                <div class="text-end small">
+                    {{#nextdate}}<div class="fw-semibold">{{nextdate}}</div>
+                    <div class="text-muted">{{#str}}nsessions, local_sellcourses, {{sessions}}{{/str}}</div>{{/nextdate}}
+                    {{^nextdate}}<span class="text-muted">{{#str}}nodates, local_sellcourses{{/str}}</span>{{/nextdate}}
+                </div>
+            </div>
+        </a>
+        {{/products}}
+    </div>
+    {{/hasproducts}}
+    {{^hasproducts}}
+    <div class="lx-card lx-empty">
+        <div class="lx-empty__icon"><i class="fa fa-calendar-plus" aria-hidden="true"></i></div>
+        <h3>{{#str}}empty_catalogue, local_sellcourses{{/str}}</h3>
+        <p class="mb-0">{{#str}}empty_catalogue_desc, local_sellcourses{{/str}}</p>
+    </div>
+    {{/hasproducts}}
+</div>

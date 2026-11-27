@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/lmshostingservices/moodle-local_sellcourses/blob/main/docs/README.md
+    about: How to install, set up and use Sell Courses, in the same chapters as the tutorial video.
+  - name: LMS Labs
+    url: https://lms-labs.com
+    about: Hosting, support and other plugins from LMS Labs.

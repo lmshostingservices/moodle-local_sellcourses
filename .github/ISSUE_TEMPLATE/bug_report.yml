@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Sell Courses does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a problem. Please don't include student names, emails or other personal data.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - local_sellcourses (shop, checkout, invoices, admin)
+        - enrol_sellcourses (enrolment method)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin release and Moodle version, from Site administration > Plugins > Plugins overview and Notifications.
+      placeholder: "Sell Courses 2.0.0 on Moodle 4.5.16, PostgreSQL 16, PHP 8.3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a course, then More > AI transparency
+        2. Select Accept all suggestions
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: debug
+    attributes:
+      label: Error messages or debugging output
+      description: With Site administration > Development > Debugging set to DEVELOPER, paste any error shown. Remove personal data first.
+      render: text

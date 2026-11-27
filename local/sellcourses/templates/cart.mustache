@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/cart
+
+    The shopping cart.
+
+    Example context (json):
+    {"nav": {"items": []}, "haslines": true, "lines": [{"name": "Provide CPR", "dates": "Mon 1 Dec", "venue": "Perth", "quantity": 3, "unit": "$95.00", "linetotal": "$285.00", "offerid": 1, "available": 10, "warning": "", "was": "$110.00", "reason": {"label": "Last-minute deal", "variant": "warning"} }], "actionurl": "#", "sesskey": "x", "checkouturl": "#", "catalogueurl": "#", "totals": {"subtotal": "$285.00", "gst": "$25.91", "total": "$285.00", "gstinclusive": true, "discount": "$30.00", "discountlabel": "Promo code TEAM10"}, "seats": 3, "promocode": "TEAM10", "promoactive": true, "promonote": ""}
+}}
+<div class="local-sellcourses">
+    <div class="lx-hero">
+        <div>
+            <div class="lx-eyebrow">{{#str}}nav_cart, local_sellcourses{{/str}}</div>
+            <h2 class="lx-title">{{#str}}cart_title, local_sellcourses{{/str}}</h2>
+        </div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+    {{#haslines}}
+    <div class="lx-split lx-split--wide">
+        <div class="lx-card lx-card--flush">
+            <form method="post" action="{{actionurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="update">
+                <div class="lx-table-wrap">
+                <table class="lx-table lx-table--cart">
+                    <thead><tr>
+                        <th scope="col">{{#str}}product, local_sellcourses{{/str}}</th>
+                        <th scope="col">{{#str}}seats, local_sellcourses{{/str}}</th>
+                        <th scope="col" class="lx-num">{{#str}}each, local_sellcourses{{/str}}</th>
+                        <th scope="col" class="lx-num">{{#str}}linetotal, local_sellcourses{{/str}}</th>
+                        <th scope="col"><span class="visually-hidden sr-only">{{#str}}actions{{/str}}</span></th>
+                    </tr></thead>
+                    <tbody>
+                    {{#lines}}
+                    <tr>
+                        <td><strong>{{name}}</strong><span class="lx-sub">{{dates}}{{#venue}} · {{venue}}{{/venue}}</span>
+                            {{#warning}}<span class="lx-badge lx-badge--danger mt-1">{{warning}}</span>{{/warning}}</td>
+                        <td><label class="visually-hidden sr-only" for="q{{offerid}}">{{#str}}seats, local_sellcourses{{/str}}</label>
+                            <input class="form-control lx-qty" type="number" min="0" max="50" id="q{{offerid}}" name="qty[{{offerid}}]" value="{{quantity}}"></td>
+                        <td class="lx-num">{{#was}}<s class="lx-was">{{was}}</s> {{/was}}{{unit}}{{#reason}}<div>{{> local_sellcourses/badge}}</div>{{/reason}}</td>
+                        <td class="lx-num"><strong>{{linetotal}}</strong></td>
+                        <td class="lx-num"><button type="submit" name="remove" value="{{offerid}}" class="mds-btn btn btn-ghost mds-btn--size-sm" aria-label="{{#str}}remove{{/str}} {{name}}"><i class="fa fa-trash" aria-hidden="true"></i></button></td>
+                    </tr>
+                    {{/lines}}
+                    </tbody>
+                </table>
+                </div>
+                <div class="d-flex justify-content-between p-3 border-top">
+                    <a class="mds-btn btn btn-ghost mds-btn--size-md" href="{{catalogueurl}}"><i class="fa fa-plus me-2" aria-hidden="true"></i>{{#str}}addmore, local_sellcourses{{/str}}</a>
+                    <button type="submit" class="mds-btn btn btn-secondary mds-btn--size-md">{{#str}}updatecart, local_sellcourses{{/str}}</button>
+                </div>
+            </form>
+        </div>
+        <aside class="lx-card lx-summary">
+            <h3 class="lx-section-title">{{#str}}ordersummary, local_sellcourses{{/str}}</h3>
+            <div class="text-muted small mb-2">{{#str}}nseats, local_sellcourses, {{seats}}{{/str}}</div>
+            {{#totals}}{{> local_sellcourses/summary}}{{/totals}}
+            <div class="lx-promo mt-3">
+                {{#promoactive}}
+                <form method="post" action="{{actionurl}}" class="d-flex align-items-center justify-content-between gap-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="removepromo">
+                    <span class="lx-tagline"><i class="fa fa-tag me-1" aria-hidden="true"></i>{{promocode}}</span>
+                    <button type="submit" class="mds-btn btn btn-ghost mds-btn--size-sm">{{#str}}remove{{/str}}</button>
+                </form>
+                {{/promoactive}}
+                {{^promoactive}}
+                <form method="post" action="{{actionurl}}" class="d-flex gap-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="promo">
+                    <label class="visually-hidden sr-only" for="lx-promo-code">{{#str}}promocode, local_sellcourses{{/str}}</label>
+                    <input class="form-control" type="text" id="lx-promo-code" name="code" value="{{promocode}}" placeholder="{{#str}}promocode, local_sellcourses{{/str}}" autocomplete="off">
+                    <button type="submit" class="mds-btn btn btn-secondary mds-btn--size-md">{{#str}}apply, local_sellcourses{{/str}}</button>
+                </form>
+                {{#promonote}}<div class="small text-danger mt-1">{{promonote}}</div>{{/promonote}}
+                {{/promoactive}}
+            </div>
+            <a class="mds-btn btn btn-primary mds-btn--size-lg w-100 mt-3" href="{{checkouturl}}">{{#str}}checkout, local_sellcourses{{/str}}<i class="fa fa-arrow-right ms-2" aria-hidden="true"></i></a>
+            <p class="small text-muted mt-3 mb-0"><i class="fa fa-lock me-1" aria-hidden="true"></i>{{#str}}holdnote, local_sellcourses, {{holdminutes}}{{/str}}</p>
+        </aside>
+    </div>
+    {{/haslines}}
+    {{^haslines}}
+    <div class="lx-card lx-empty">
+        <div class="lx-empty__icon"><i class="fa fa-cart-shopping" aria-hidden="true"></i></div>
+        <h3>{{#str}}empty_cart, local_sellcourses{{/str}}</h3>
+        <p>{{#str}}empty_cart_desc, local_sellcourses{{/str}}</p>
+        <a class="mds-btn btn btn-primary mds-btn--size-md" href="{{catalogueurl}}">{{#str}}browsetraining, local_sellcourses{{/str}}</a>
+    </div>
+    {{/haslines}}
+</div>

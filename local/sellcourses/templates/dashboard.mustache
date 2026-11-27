@@ -1,0 +1,84 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_sellcourses/dashboard
+
+    Admin dashboard: stats, upcoming sessions with shared capacity, attention lists.
+
+    Example context (json):
+    {"nav": {"items": []}, "stats": [{"label": "Seats sold, next 30 days", "value": "86", "note": "across 9 sessions"}], "sessions": [{"name": "First aid combined", "dates": "Mon 1 Dec", "venue": "Perth", "url": "#", "taken": 18, "capacity": 20, "left": 2, "segments": [{"pct": 30, "colour": "#0f6cbf", "label": "CPR", "count": 6}], "state": {"label": "Few left", "variant": "warning"} }], "hassessions": true, "attention": [{"label": "Unpaid invoices", "count": 3, "url": "#", "icon": "fa-file-invoice-dollar"}]}
+}}
+<div class="local-sellcourses">
+    <div class="lx-hero">
+        <div>
+            <div class="lx-eyebrow">{{#str}}pluginname, local_sellcourses{{/str}}</div>
+            <h2 class="lx-title">{{#str}}dashboard_title, local_sellcourses{{/str}}</h2>
+            <p class="lx-lead">{{#str}}dashboard_lead, local_sellcourses{{/str}}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="mds-btn btn btn-secondary mds-btn--size-md" href="{{bookurl}}"><i class="fa fa-user-plus me-2" aria-hidden="true"></i>{{#str}}bookforcustomer, local_sellcourses{{/str}}</a>
+            <a class="mds-btn btn btn-primary mds-btn--size-md" href="{{newsessionurl}}"><i class="fa fa-plus me-2" aria-hidden="true"></i>{{#str}}addsession, local_sellcourses{{/str}}</a>
+        </div>
+    </div>
+    {{#nav}}{{> local_sellcourses/nav}}{{/nav}}
+    {{#setupwarning}}<div class="lx-callout lx-callout--warning"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i><div>{{{setupwarning}}}</div></div>{{/setupwarning}}
+    <div class="lx-grid lx-grid--4">
+        {{#stats}}
+        <div class="lx-card"><div class="lx-stat-label">{{label}}</div><div class="lx-stat">{{value}}</div><div class="lx-stat-note">{{note}}</div></div>
+        {{/stats}}
+    </div>
+
+    <div class="lx-split lx-section">
+        <div>
+            <h3 class="lx-section-title">{{#str}}upcomingsessions, local_sellcourses{{/str}}</h3>
+            {{#hassessions}}
+            <div class="lx-card lx-card--flush"><div class="lx-table-wrap">
+                <table class="lx-table">
+                    <thead><tr><th scope="col">{{#str}}session, local_sellcourses{{/str}}</th><th scope="col" style="min-width: 220px">{{#str}}sharedcapacity, local_sellcourses{{/str}}</th><th scope="col">{{#str}}status{{/str}}</th></tr></thead>
+                    <tbody>
+                    {{#sessions}}
+                    <tr>
+                        <td><a href="{{url}}"><strong>{{name}}</strong></a><span class="lx-sub">{{dates}}{{#venue}} · {{venue}}{{/venue}}</span></td>
+                        <td>
+                            <div class="lx-stack" role="img" aria-label="{{#str}}seatstaken, local_sellcourses, {"taken": {{taken}}, "capacity": {{capacity}} }{{/str}}">{{#segments}}<span style="width: {{pct}}%; background: {{colour}}"></span>{{/segments}}</div>
+                            <div class="lx-legend">{{#segments}}<span><span class="lx-dot" style="background: {{colour}}"></span>{{label}} {{count}}</span>{{/segments}}<span class="fw-semibold">{{#str}}seatsleftof, local_sellcourses, {"left": {{left}}, "capacity": {{capacity}} }{{/str}}</span></div>
+                        </td>
+                        <td>{{#state}}{{> local_sellcourses/badge}}{{/state}}</td>
+                    </tr>
+                    {{/sessions}}
+                    </tbody>
+                </table>
+            </div></div>
+            {{/hassessions}}
+            {{^hassessions}}
+            <div class="lx-card lx-empty"><div class="lx-empty__icon"><i class="fa fa-calendar-plus" aria-hidden="true"></i></div><h3>{{#str}}empty_upcoming, local_sellcourses{{/str}}</h3><a class="mds-btn btn btn-primary mds-btn--size-md" href="{{newsessionurl}}">{{#str}}addsession, local_sellcourses{{/str}}</a></div>
+            {{/hassessions}}
+        </div>
+        <aside>
+            <h3 class="lx-section-title">{{#str}}needsattention, local_sellcourses{{/str}}</h3>
+            <div class="lx-card lx-card--flush">
+                {{#attention}}
+                <a class="d-flex align-items-center gap-3 px-3 py-3 border-bottom text-reset text-decoration-none" href="{{url}}">
+                    <span class="lx-product__icon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+                    <span class="flex-grow-1">{{label}}</span>
+                    <span class="lx-badge lx-badge--{{variant}}">{{count}}</span>
+                </a>
+                {{/attention}}
+            </div>
+        </aside>
+    </div>
+</div>
