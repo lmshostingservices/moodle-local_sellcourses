@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_heading(
-        'enrol_sellcourses_settings',
+        'enrol_sellcourses/settingsheading',
         '',
         get_string('pluginname_desc', 'enrol_sellcourses')
     ));

@@ -28,6 +28,9 @@ require(__DIR__ . '/../../config.php');
 $id = required_param('id', PARAM_INT);
 $context = context_system::instance();
 $PAGE->set_context($context);
+if (!get_config('local_sellcourses', 'guestcatalogue')) {
+    require_login();
+}
 $PAGE->set_url(new moodle_url('/local/sellcourses/terms.php', ['id' => $id]));
 $PAGE->set_pagelayout('popup');
 $terms = $DB->get_record('local_sellcourses_terms', ['id' => $id, 'active' => 1], '*', MUST_EXIST);

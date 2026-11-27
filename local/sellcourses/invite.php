@@ -33,6 +33,10 @@ use local_sellcourses\local\users;
 $token = required_param('token', PARAM_ALPHANUM);
 $context = context_system::instance();
 $PAGE->set_context($context);
+// The token is the invitee's key, so visitors without an account can register. Signed-in users get the usual checks.
+if (isloggedin() && !isguestuser()) {
+    require_login(null, false);
+}
 $PAGE->set_url(new moodle_url('/local/sellcourses/invite.php', ['token' => $token]));
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title(get_string('invite_title', 'local_sellcourses'));

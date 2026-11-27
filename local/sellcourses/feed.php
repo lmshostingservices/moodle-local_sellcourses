@@ -55,4 +55,8 @@ if ($brand !== '') {
     $brandid = $b ? (int)$b->id : -1;
 }
 $PAGE->set_context(context_system::instance());
+// Anonymous visitors read the public feed; a signed-in user still gets the usual session checks.
+if (isloggedin() && !isguestuser()) {
+    require_login(null, false);
+}
 echo json_encode(catalogue::feed($brandid, $code, $limit), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
