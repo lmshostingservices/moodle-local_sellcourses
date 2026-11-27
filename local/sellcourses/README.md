@@ -78,11 +78,7 @@ The plugin asks for Xero's granular scopes (`accounting.invoices accounting.paym
 
 ## Website widget
 
-Open **Manage bookings > Setup > Website widget**, choose a brand, course and look, and copy the snippet, for example:
-
-```html
-<script src="https://<your-moodle>/local/sellcourses/widget/widget.js" data-brand="harbour" data-limit="6" async></script>
-```
+Open **Manage bookings > Setup > Website widget**, choose a brand, course and look, and copy the snippet it gives you into your website. The snippet loads `local/sellcourses/widget/widget.js` from your Moodle site, and its `data-brand` and `data-limit` attributes choose the brand and how many dates to show.
 
 The widget reads `local/sellcourses/feed.php`, which is public (no login) and lists only published courses and open dates. Use the allowed sites setting to limit which websites may load it.
 
