@@ -29,7 +29,7 @@ use local_sellcourses\local\ui;
 use local_sellcourses\local\xero;
 
 $action = optional_param('action', '', PARAM_ALPHA);
-$code = optional_param('code', '', PARAM_RAW_TRIMMED); // pipeline-ignore: PARAM_RAW_TRIMMED, Xero OAuth code.
+$code = optional_param('code', '', PARAM_RAW_TRIMMED); // Xero OAuth code; pipeline-ignore: PARAM_RAW_TRIMMED.
 $state = optional_param('state', '', PARAM_ALPHANUM);
 admin_externalpage_setup('local_sellcourses_manage', '', null, new moodle_url('/local/sellcourses/admin/xero.php'));
 $context = context_system::instance();

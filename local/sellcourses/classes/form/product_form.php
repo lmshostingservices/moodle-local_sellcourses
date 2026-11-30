@@ -47,7 +47,7 @@ class product_form extends \moodleform {
         $mform->setType('code', PARAM_TEXT);
         $mform->addHelpButton('code', 'productcode', 'local_sellcourses');
         $mform->addElement('editor', 'summary_editor', get_string('summary'), ['rows' => 6], ['maxfiles' => 0]);
-        $mform->setType('summary_editor', PARAM_RAW); // pipeline-ignore: PARAM_RAW, editor, format_text() on output.
+        $mform->setType('summary_editor', PARAM_RAW); // Editor, format_text() on output; pipeline-ignore: PARAM_RAW.
         $options = ['multiple' => true, 'includefrontpage' => false];
         $mform->addElement('course', 'courseids', get_string('productcourses', 'local_sellcourses'), $options);
         $mform->addHelpButton('courseids', 'productcourses', 'local_sellcourses');

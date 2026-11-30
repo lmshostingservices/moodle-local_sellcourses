@@ -55,7 +55,7 @@ class pricegroup_form extends \moodleform {
             $label = format_string($p->name) . ($p->code ? ' (' . s($p->code) . ')' : '');
             $mform->addElement('text', 'price_' . $p->id, $label, ['size' => 8,
                 'placeholder' => format_float((float)$p->price, 2, false)]);
-            $mform->setType('price_' . $p->id, PARAM_RAW_TRIMMED); // pipeline-ignore: PARAM_RAW_TRIMMED.
+            $mform->setType('price_' . $p->id, PARAM_RAW_TRIMMED); // Price; pipeline-ignore: PARAM_RAW_TRIMMED.
         }
         $this->add_action_buttons(true, get_string('savepricegroup', 'local_sellcourses'));
     }
