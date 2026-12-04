@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.0.1] - 2026-12-04
+
+- Passes Moodle plugin CI style gates: stylelint and phpcs warnings fixed in the admin Xero page, the forms and styles.css.
+- Added Behat acceptance tests for booking and a test data generator.
+- Fixed: the travel rate setting's default (1.20) failed Moodle's own validation on install, which broke every CI run. It is now 1.2, the same value.
+
 ## [v2.0.0] - 2026-11-27
 
 Phases 2, 3 and 4.
