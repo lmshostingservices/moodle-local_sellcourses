@@ -51,13 +51,13 @@ class importer {
     public static function parse(string $content): array {
         $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
         $lines = preg_split('/\r\n|\n|\r/', trim($content));
-        $columns = array_map(fn($c) => \core_text::strtolower(trim($c)), str_getcsv(array_shift($lines)));
+        $columns = array_map(fn($c) => \core_text::strtolower(trim($c)), str_getcsv(array_shift($lines), ',', '"', '\\'));
         $rows = [];
         foreach ($lines as $line) {
             if (trim($line) === '') {
                 continue;
             }
-            $values = str_getcsv($line);
+            $values = str_getcsv($line, ',', '"', '\\');
             $row = [];
             foreach ($columns as $i => $c) {
                 $row[$c] = trim($values[$i] ?? '');
