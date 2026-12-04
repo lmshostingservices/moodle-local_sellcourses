@@ -99,7 +99,7 @@ class session_form extends \moodleform {
                 '',
                 ['size' => 8, 'placeholder' => number_format((float)$p->price, 2)]
             );
-            $mform->setType('offerprice_' . $p->id, PARAM_RAW_TRIMMED); // pipeline-ignore: PARAM_RAW_TRIMMED.
+            $mform->setType('offerprice_' . $p->id, PARAM_RAW_TRIMMED); // Price; pipeline-ignore: PARAM_RAW_TRIMMED.
             $mform->addGroup(
                 $group,
                 'g_offer_' . $p->id,

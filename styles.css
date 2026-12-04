@@ -159,6 +159,8 @@
     grid-template-columns: 1fr;
     align-items: start;
 }
+/* Container queries are valid CSS that the bundled csstree validator predates. */
+/* stylelint-disable csstree/validator */
 .local-sellcourses {
     container-type: inline-size;
     container-name: lx;
@@ -175,6 +177,7 @@
         grid-template-columns: 1fr;
     }
 }
+/* stylelint-enable csstree/validator */
 
 
 @supports not (container-type: inline-size) {

@@ -63,7 +63,7 @@ class checkout_form extends \moodleform {
             $mform->setType('lastname', PARAM_NOTAGS);
             $mform->addRule('lastname', null, 'required', null, 'client');
             $mform->addElement('text', 'email', get_string('email'), ['size' => 40, 'autocomplete' => 'email']);
-            $mform->setType('email', PARAM_RAW_TRIMMED); // pipeline-ignore: PARAM_RAW_TRIMMED, checked by validate_email().
+            $mform->setType('email', PARAM_RAW_TRIMMED); // Checked by validate_email(); pipeline-ignore: PARAM_RAW_TRIMMED.
             $mform->addRule('email', null, 'required', null, 'client');
         }
         $for = [];
@@ -139,7 +139,7 @@ class checkout_form extends \moodleform {
                     ['size' => 26, 'placeholder' => get_string('email'), 'aria-label' => get_string('email')]
                 );
                 foreach (['firstname', 'lastname', 'email'] as $f) {
-                    $mform->setType("att_{$i}_{$j}_{$f}", PARAM_RAW_TRIMMED); // pipeline-ignore: PARAM_RAW_TRIMMED.
+                    $mform->setType("att_{$i}_{$j}_{$f}", PARAM_RAW_TRIMMED); // Attendee; pipeline-ignore: PARAM_RAW_TRIMMED.
                 }
                 $mform->addGroup($g, "g_att_{$i}_{$j}", get_string('seatn', 'local_sellcourses', $j + 1), ' ', false);
             }
