@@ -197,7 +197,7 @@ if ($hassiteconfig || has_capability('local/sellcourses:viewreports', context_sy
             'local_sellcourses/travelrate',
             get_string('travelrate', 'local_sellcourses'),
             get_string('travelrate_desc', 'local_sellcourses'),
-            '1.20',
+            '1.2',
             PARAM_FLOAT,
             6
         ));
