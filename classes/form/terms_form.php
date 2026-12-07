@@ -56,7 +56,7 @@ class terms_form extends \moodleform {
             ['rows' => 12],
             ['maxfiles' => 0]
         );
-        $mform->setType('content_editor', PARAM_RAW); // Editor, format_text() on output; pipeline-ignore: PARAM_RAW.
+        $mform->setType('content_editor', PARAM_RAW); // Pipeline-ignore: PARAM_RAW editor, format_text() on output.
         $mform->addElement('advcheckbox', 'required', get_string('termsrequired', 'local_sellcourses'));
         $mform->setDefault('required', 1);
         $mform->addElement('advcheckbox', 'active', get_string('termsactive', 'local_sellcourses'));

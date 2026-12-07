@@ -49,7 +49,8 @@ class nominate_form extends \moodleform {
         $mform->setType('lastname', PARAM_NOTAGS);
         $mform->addRule('lastname', null, 'required', null, 'client');
         $mform->addElement('text', 'email', get_string('email'), ['size' => 30]);
-        $mform->setType('email', PARAM_RAW_TRIMMED); // Checked by validate_email(); pipeline-ignore: PARAM_RAW_TRIMMED.
+        $mform->setType('email', PARAM_TEXT); // Checked by validate_email().
+        $mform->applyFilter('email', 'trim');
         $mform->addRule('email', null, 'required', null, 'client');
         $how = [];
         $how[] = $mform->createElement('radio', 'method', '', get_string('nominate_direct', 'local_sellcourses'), 'direct');
