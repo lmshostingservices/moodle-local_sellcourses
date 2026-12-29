@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.0.3] - 2026-12-29
+
+- The Setup page moved from admin/setup.php to admin/options.php. Some web servers block any file called setup.php as a security rule, so the Setup link gave a page-not-found error there. Bookmarks to the old address still work where the server allows it.
+
 ## [v2.0.2] - 2026-12-07
 
 - No changes for sites. Form fields that took raw input (prices, emails, attendee names, the Xero sign-in code) now use plain-text input with spaces trimmed. Moodle plugin CI now also tests Moodle 5.3. Released so the store build matches the tagged commit; 2.0.1 was never on the store.

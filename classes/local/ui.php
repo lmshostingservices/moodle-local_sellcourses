@@ -97,7 +97,7 @@ class ui {
             'customers' => '/local/sellcourses/admin/customers.php',
             'promos' => '/local/sellcourses/admin/promos.php',
             'reports' => '/local/sellcourses/admin/reports.php',
-            'setup' => '/local/sellcourses/admin/setup.php',
+            'setup' => '/local/sellcourses/admin/options.php',
         ];
         $aliases = ['venues' => 'setup', 'terms' => 'setup', 'brands' => 'setup', 'pricegroups' => 'setup',
             'xero' => 'setup', 'import' => 'setup', 'widget' => 'setup'];

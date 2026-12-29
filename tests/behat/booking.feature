@@ -83,7 +83,7 @@ Feature: Book training seats through Sell Courses
     And I visit "/local/sellcourses/admin/orders.php"
     And I visit "/local/sellcourses/admin/invoices.php"
     And I visit "/local/sellcourses/admin/reports.php"
-    And I visit "/local/sellcourses/admin/setup.php"
+    And I visit "/local/sellcourses/admin/options.php"
     And I visit "/local/sellcourses/admin/promos.php"
     And I visit "/local/sellcourses/admin/pricegroups.php"
     And I visit "/local/sellcourses/admin/quotes.php"
